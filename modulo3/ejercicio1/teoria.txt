@@ -1,0 +1,45 @@
+¿Cómo se declara una función en JavaScript? 
+R: funcionMagica(){}
+¿Cuál es la diferencia con una arrow function?
+R:El hoisting , la funcion normal sube y la arrow funciona como una variable. 
+¿Qué pasa si llamás a una función antes de declararla con function? 
+¿Y si es una arrow function?
+R:Si es function el hosting la eleva y podes usarla antes de declararla , pero si es arrow tiene un hoisting distinto , declarar y despues usar no antes
+
+¿Qué diferencia hay entre una función que retorna un valor y una que no?
+R:Una funcion con return devuelve un valor y una funcion sin return hace una accion.
+
+¿Qué es el scope? ¿Qué diferencia hay entre una variable global y una local?
+R:El scope es el alcance que tiene una variable , la diferencia entre una variable global y una local
+
+Variable global podes usarla por fuera de una funcion
+Variable local vive dentro de algun bloque {} 
+
+¿Qué pasa si una función accede a una variable que no fue declarada dentro de ella?
+
+R: JavaScript busca pora fuera de la funcion para encontrar esa variable.  
+
+¿Qué es un closure? ¿Podés explicarlo con un ejemplo simple?
+Un clousure era una forma anteriormente usada en JavaScript para encapsular una variable global
+
+Ej: Clousure seria como una ventana de un juego , cuando abris el juego seria cuando se crea la funcion , despues al apuntarla con una variable permitis guardar la partida
+
+const partida = function() {
+    let Mipartida = "checkpoint"
+
+    function guardar () {
+        return Mipartida;
+    }
+
+    return guardar
+
+}
+
+const clousure = partida()
+clousure.guardar()
+
+
+¿Qué pasa si una función se llama a sí misma? ¿Cómo se llama eso?
+¿Qué pasa si una función tiene múltiples parámetros (4 por ejemplo) pero se llama con menos (3)?
+¿Qué diferencia hay entre declarar una función dentro de otra, o fuera?
+¿Se puede guardar una función en una variable? ¿Para qué sirve eso?

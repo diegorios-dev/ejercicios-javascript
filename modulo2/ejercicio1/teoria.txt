@@ -1,0 +1,116 @@
+Módulo 2: Operadores, Coerción y Control de Flujo
+
+¿Qué diferencia hay entre == y === en JavaScript? Mostrá un ejemplo donde den resultados distintos y explicá por qué.
+
+1. == (Igualdad Débil o "Loose Equality")
+A este operador solo le importa el valor. Si los tipos de datos son distintos, JavaScript hace algo llamado coerción de tipos: intenta convertir uno de los valores para que se parezcan y así poder compararlos. Es como si fuera "buena onda" y tratara de ayudarte.
+
+2. === (Igualdad Estricta o "Strict Equality")
+A este operador le importa el valor Y el tipo de dato. No hace favores ni conversiones. Si no son exactamente iguales en todo, te dice que no.
+
+console.log(false == 0); // ✅ true (porque 0 se considera "falso")
+console.log("" == 0);    // ✅ true (porque un texto vacío se convierte a 0)
+console.log(null == undefined); // ✅ true (JS los considera "compañeros de nada")
+
+// En cambio, con === todos estos son FALSE ❌ porque sus tipos son distintos.
+
+¿Qué es la coerción de tipos? Mostrá dos ejemplos de coerción implícita y uno de coerción explícita.
+Coercion implicita : es la que hace JavaScript al cambiar de tipo un valor dentro de una variable 
+ej : const resultado = 5 + "5"; 
+     console.log(resultado); // "55" (en lugar de 10)
+
+coercion explicita : es la que hacemos manualmente para cambiar de tipo a un valor dentro de una variable 
+ej : const texto = "25";
+     const numeroReal = Number(texto); // ¡Vos le ordenaste el cambio!
+     console.log(numeroReal + 5); // 30 (Matemática pura y segura)
+
+¿Qué resultado devuelve una expresión como false || "hola" o "hola" && 0? Explicá el rol de los operadores lógicos en esos casos.
+
+(operador &&)
+R: JavaScript usa La Lógica Proposicional pero con una regla mas , "cortocircuito". este se usa para &&.
+Ej : A && B -> ¿A es falso? Si es así, no sigo mirando. Te devuelvo A (porque ya sé que la conjunción va a fallar).
+Si A es verdad, entonces el resultado final depende totalmente de B. Por eso, JavaScript directamente te entrega B.
+
+->Basicamente el && (analogia : El buscador de "Mentiras" busca el primero que sea falsy y te lo devuelve")
+A && B -> Si A(false) devuelve A 
+          Si A(True) && B(True) devuelve B
+          Si A(true) && B(false) devuelve B
+
+ej : 
+{ peli.esEstreno && <Badge>¡Nuevo!</Badge> }
+// Si es estreno es true, mostrá el cartelito. Si es false, no muestra nada.   
+
+->Basicamente el || (analogia : "busca ofertas" , busca el primer true y te devuelve ese , corta iteracion).
+A || B -> Si A(true) || B(false) devuelve A
+       -> Si A(false) || B(true) devuelve B
+       -> Si A(true) || B(true) devuelve A 
+
+
+¿Cuáles son las principales estructuras de control de flujo en JavaScript? Mencioná if, else, switch, y explicá brevemente en qué casos conviene usar cada uno.
+
+R:
+If ¿Cuándo conviene usarlo?
+Cuando tenés condiciones de rango (ej: edad > 18).
+Cuando usás comparaciones complejas con AND/OR (ej: esAdmin && tienePermiso).
+Cuando solo tenés dos caminos posibles (Verdadero/Falso).
+
+else ¿Cuándo conviene usarlo?
+Cuando tenes varias condiciones ej ( ej : edad > 18)
+
+switch ¿Cuándo conviene usarlo?
+Cuando tenes una lista de cosas posibilidades pero solamente se rige por una sola variable
+
+¿Para qué sirve el operador ternario (condición ? a : b)? Reescribí un if simple con este operador.
+R: El operador ternario es una expresion y se usa para hacer que una variable contenga un flujo de control mientras que un if es una declaracion
+
+if ( condicion == a ){
+     return a
+}else {
+     return B
+}
+
+
+¿Cómo funcionan los bucles for y while en JavaScript? Mostrá un ejemplo de cada uno.
+
+El Bucle for (El "Contador")
+Se usa cuando sabes cuantas veces vas a iterar
+const pelis = ["Batman", "Superman", "Spiderman"];
+For ( i = 0 ; i < pelis.length ; i++){
+
+}
+
+Se usa cuando tenes una condicion para iterar
+i = 0
+n = 10
+while (i <= n){
+  i++
+}
+
+
+¿Qué hacen break y continue dentro de un bucle? ¿Qué efecto tienen en la ejecución del código?
+
+R: El break corta el flujo y el continue evita que se ejecute pero no corta la ejecución , solo salta a la otra ejecucion y no hace esa.
+
+ejemplo util del continue : 
+
+Imaginá que en UNCoFlix tenés una lista de 100 películas y querés procesar solo las que no son de terror.
+
+Codigo espaguetti : 
+for (let i = 0; i < pelis.length; i++) {
+    if (pelis[i].genero !== "Terror") {
+        // Imagina que acá hay 20 líneas de código
+        console.log("Procesando: " + pelis[i].titulo);
+        console.log("Cargando póster...");
+        console.log("Verificando permisos...");
+    }
+}
+
+Codigo plano :
+for (let i = 0; i < pelis.length; i++) {
+    if (pelis[i].genero === "Terror") continue; // "Si es de terror, saltalo y ni mires lo que sigue"
+
+    // Todo el código importante queda "limpio" en la raíz del bucle
+    console.log("Procesando: " + pelis[i].titulo);
+    console.log("Cargando póster...");
+    console.log("Verificando permisos...");
+}

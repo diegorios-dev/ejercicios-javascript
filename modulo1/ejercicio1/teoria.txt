@@ -1,0 +1,89 @@
+1.¿Qué significan los conceptos de scope, hoisting y mutabilidad en JavaScript? Explicá con ejemplos simples.
+
+scope (El alcance) -> es desde donde puede una variable acceder a otros lugares
+        -let funciona dentro de su (bloque { })  Si hay un if o un for, no salen de ahí. (block scope)
+        -var se escapa de los bloques { } pero se queda atrapado en las funciones. (function scope)
+        -const funciona como let (block scope)   
+
+hoisting (El ascensor) -> desde donde se accede la funcion, JavaScript lee todo el archivo antes , por ende las funcion las eleva solas , si las dejas abajo las lee igual
+observacion : - function normal -> hoisting  🟢
+              - arrow function -> hoisting 🔴
+    ej :
+        linea 1 - hablar()
+        linea 2 - function hablar () {
+            console.log("hola")
+        }
+
+mutabilidad (¿Cambia o no cambia?) -> si se puede cambiar lo que se guardo dentro de una variable 
+    ej : 
+        const pj = { poder : 1000 }
+        const pj = 2000 🔴
+
+        const pj.poder = 2000 🟢
+
+2.¿Qué diferencias hay entre var, let y const en cuanto a scope, hoisting y mutabilidad? ¿Cuándo usarías uno y cuándo otro.
+
+scope : 
+let y const son parecidos porque no pueden escapar de su bloque{}
+var puede salir por fuera pero respetando la funcion {}
+
+hoisting:
+let y const suben como las funciones pero tienen la "dead zone" se restringe con un candado si queres acceder a la variable antes de asignarla
+var tiene hoisting pero si intentas acceder antes de asignarla no tiene cuerpo "undefined"
+
+mutabilidad : con const solo puede mutar los obj {} o arrays []. ej : ( const avion = {pasajeros : 2 } ; avion.pasajeros = 3 🟢)
+inmutable : con const no podemos cambiar lo que hay dentro de la variable ej : (const nro = 5 ; const nro = 6  🔴) 
+
+¿Qué pasa si intentás usar una variable declarada con let antes de su declaración? ¿Y con var?
+-> Primer caso : let antes de su declaracion esta en la zona muerta , no te permite usar la variable
+-> Segundo caso : var es un cuerpo vacio , te va a decir que esta undefined.
+
+¿Por qué es mejor el error de let? Porque si usás una variable que está undefined por error, tu programa puede seguir funcionando mal y vas a tardar horas en encontrar la falla. Con let, el programa se detiene ahí mismo y te avisa: "¡Ey! Estás queriendo usar esto antes de tiempo".
+
+¿Qué significa que JavaScript sea un lenguaje de tipado dinámico?
+toma el tipado del valor que se le da a la variable . Si fuera tipado estatico tendriamos que decirle que valor va a tener en la variable.
+ej tipado dinamico : let nro = 1 ; let nro = "1"
+ej tipado estatico : let dato: number = 5; dato = "un texto"; // 🔴 ERROR: TypeScript no te deja ni guardar el archivo.
+
+¿Cuál es la diferencia entre undefined y null en JavaScript?
+La diferencia entre undefined y null es que undefined es provocado por acceder a un valor antes de que se asigno (var) y null es vacio .
+ambos son vacio pero el null se usa en momento de limpiar un valor y undefined cuando se rompio el flujo.
+
+¿Qué tipo de valor es NaN y en qué situaciones puede aparecer?
+en JavaScript es un resultado matematico que fallo o que no tiene sentido.
+ej con legos : tenemos una caja llena de legos pero un lego se daño , sigue siendo una pieza de lego pero ya no sirve para armar nada.
+
+se puede detectar de esta forma
+
+let miDato = parseInt("peli");
+
+if (Number.isNaN(miDato)) {
+    console.log("¡Error! Esto no es un número");
+}
+
+
+¿Qué hace el operador typeof y qué valores puede devolver?
+me dice que tipo es una variable 
+string , number , obj , boolean , undefined , function 
+
+typeof { peli: "Cars" } // "object"
+typeof ["a", "b"]       // "object" 👈 ¡En JS el array es un objeto!
+typeof null             // "object" 👈 ¡El error de JS!
+typeof function() {} // "function"
+typeof (() => {})    // "function"
+let peli;
+typeof peli // "undefined"
+
+¿Qué diferencias hay entre usar comillas simples, dobles o backticks para strings?
+
+basicamente las dobles y las simples tienen el mismo comportamiento y las backticks son para meter variables sin tenes que poner punto(+) 
+ej :  const peli = "Batman";
+      const frase = "Vi la peli " + peli + " ayer.";
+
+      const usuario = "Diego";
+      const mensaje = `Bienvenido, ${usuario}, a UNCoFlix`; 
+
+
+¿Por qué typeof null devuelve "object" y por qué se considera un bug histórico?
+Por como JavaScript lee los ceros binarios del valor null , en 1995 el creador cometio un error y no se puede arreglar porque
+romperia muchas paginas web que hay en el mundo .
