@@ -1,0 +1,81 @@
+4. Batalla por turnos con estrategia real
+Simulá una batalla entre vos y un enemigo controlado por la computadora. El objetivo es ganar al final de los 5 turnos teniendo más vida que el oponente.
+
+Objetivo
+Llegar al final del combate con más puntos de vida que el enemigo. La partida termina tras 5 turnos o si alguno de los participantes alcanza 0 puntos de vida o menos.
+
+Reglas del juego
+Ambos comienzan con 100 puntos de vida.
+Se juegan 5 turnos.
+En cada turno:
+Vos elegís si atacar o defender usando prompt().
+El enemigo elige su acción al azar.
+Cada acción genera valores aleatorios para ataque, defensa y crítico.
+Resolución de cada turno:
+Jugador/Enemigo	Resultado
+Ataca / Ataca	Ambos reciben daño completo.
+Ataca / Defiende	El enemigo reduce el daño a la mitad. Vos no recibís daño.
+Defiende / Ataca	Vos reducís el daño a la mitad. El enemigo no recibe daño.
+Defiende / Defiende	Nadie recibe daño.
+El daño se calcula usando la función que considera ataque, defensa y posibilidad de golpe crítico del ejercicio 1.
+
+Al final del turno se muestra un mensaje narrando lo ocurrido, por ejemplo:
+
+
+comenzamos con 100 puntos de vida -> adentro de una funcion
+jugamos a 5 turnos -> adentro de una funcion
+funcion que randomice los valores de ataque,defensa,critico -> clousure
+function donde me llame y pregunte que quiero hacer atacar defender o critico
+
+
+**proceso de entendimiento del ejercicio**
+
+¿Qué existe en este mundo?
+-> jugador 
+-> maquina
+
+¿Qué cosas cambian?
+-> vida del jugador
+-> vida de la maquina
+-> numero de turnos
+-> las decisiones(?)
+
+¿Qué cosas son fijas?
+vida actual = 100
+turnos = 5
+
+¿Qué cosa se repite?
+voy a repetir algo hasta que pase X
+
+-> llegue al turno 5 
+-> me gana el combate
+
+Fase A – Decisiones
+-> Atacar , defender o critico
+-> el enemigo elije al azar
+
+Fase B - Consecuencias
+-> se crean valores al azar
+-> le baja la vida a los jugadores
+-> se calcula el daño 
+-> se actualizan las vidas
+
+condicion de fin 
+->se terminaron los 5 turnos
+->alguien murio
+
+se chequea al principio y al final 
+
+constantes 
+->
+vida actual = 100
+turnos = 5
+
+loop
+->
+do - while -> turnos < 5 && vidaJugador > 0 && vidaMaquina > 0
+
+funciones 
+->cree valores al azar
+->muestre decisiones
+->calcular el ataque

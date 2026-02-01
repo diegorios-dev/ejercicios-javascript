@@ -1,3 +1,5 @@
+    Funciones y Scope
+    
 ¿Cómo se declara una función en JavaScript? 
 R: funcionMagica(){}
 ¿Cuál es la diferencia con una arrow function?
@@ -24,22 +26,31 @@ Un clousure era una forma anteriormente usada en JavaScript para encapsular una 
 
 Ej: Clousure seria como una ventana de un juego , cuando abris el juego seria cuando se crea la funcion , despues al apuntarla con una variable permitis guardar la partida
 
-const partida = function() {
-    let Mipartida = "checkpoint"
+const partida = function(){
+    let Mipartida = "checkpoint";
 
-    function guardar () {
-        return Mipartida;
+    function guardar(){
+        console.log(Mipartida);
     }
 
-    return guardar
-
+    return guardar;
 }
 
-const clousure = partida()
-clousure.guardar()
+const clousure = partida();
+clousure();
 
 
 ¿Qué pasa si una función se llama a sí misma? ¿Cómo se llama eso?
-¿Qué pasa si una función tiene múltiples parámetros (4 por ejemplo) pero se llama con menos (3)?
+Se llama Herencia , una queda como la hija y el otro el padre
+
+¿Qué pasa si una función tiene múltiples parámetros (4 por ejemplo) pero se llama con almenos (3)?
+Depende , si la funcion usa ese parametro , si la usa para una cuenta sale NAN , si es un string sale undefined.
+
 ¿Qué diferencia hay entre declarar una función dentro de otra, o fuera?
+el scope , una function que se declare dentro de un bloque no va a poder ser usada por afuera 
+En terminos de rendimiento es peor una funcion dentro de otra porque crea una y otra vez la function hija cada vez q se llama al padre
+
 ¿Se puede guardar una función en una variable? ¿Para qué sirve eso?
+Si , sirve para pasar funciones como callbacks , para retomar funciones dentro de otras funciones (clousure) , control estricto de el flujo, evitar hoisting involuntario
+
+

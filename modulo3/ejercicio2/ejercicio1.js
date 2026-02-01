@@ -22,12 +22,17 @@ const dañoRecibido = (ataque, defensa, critico) => {
         ataque = ataque * 2;
     }
 
-    return () => {
-        danio += ataque - defensa
-        console.log(danio);
+    function calcularDaño() {
+        danio = ataque - defensa;
+        if(danio < 0){
+            return 0
+        }
+        
+        return danio
     }
 
+    return calcularDaño;
 }
 
-const calcularDanio = dañoRecibido(50,30,true);
-calcularDanio();
+const calcularDanio = dañoRecibido(0,30,true);
+console.log(calcularDanio());
